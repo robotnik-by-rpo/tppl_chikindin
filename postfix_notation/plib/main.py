@@ -9,7 +9,8 @@ class StackMachin:
                             "-": self.__minus,
                             "*": self.__mul,
                             "/": self.__div,
-                            "~": self.__tilda}
+                            "~": self.__tilda,
+                            "^": self.__pow}
         self.__stack: list[float] = []
         self.__items: list[str] = []
 
@@ -72,6 +73,12 @@ class StackMachin:
             raise NameError("empty line", "line must be not empty")
         return line
     
+    def __pow(self) -> float:
+        b = self.__stack.pop()
+        a = self.__stack.pop()
+        print("pow:",self.__stack,"->",a,b)
+        return a ** b
+
 
 
 if __name__ == "__main__":
