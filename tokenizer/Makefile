@@ -26,4 +26,4 @@ run: $(PYTHON)
 	$(PYTHON) plib/plib/main.py "${FILE}"
 
 help: $(PYTHON)
-	$(PYTHON) plib/main.py -h
+	$(PYTHON) plib/plib/main.py -h
