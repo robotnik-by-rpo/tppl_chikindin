@@ -33,7 +33,11 @@ class Token:
 
 
 class LexerError(Exception):
-    def __init__(self, filename: str, line: int, column: int, message: str):
+    def __init__(self, 
+                 filename: str, 
+                 line: int, 
+                 column: int, 
+                 message: str):
         self.filename = filename
         self.line = line
         self.column = column
@@ -42,7 +46,9 @@ class LexerError(Exception):
 
 
 class Lexer:
-    def __init__(self, source: str, filename: str = "<stdin>"):
+    def __init__(self, 
+                 source: str, 
+                 filename: str = "<stdin>"):
         self.source = source
         self.filename = filename
         self.pos = 0
@@ -66,7 +72,10 @@ class Lexer:
             self.column += 1
         return ch
 
-    def _error(self, message: str, line: Optional[int] = None, column: Optional[int] = None) -> None:
+    def _error(self, 
+               message: str, 
+               line: Optional[int] = None, 
+               column: Optional[int] = None) -> None:
         raise LexerError(
             self.filename,
             line if line is not None else self.line,
@@ -125,9 +134,10 @@ class Lexer:
             return Token(single[ch], ch, start_line, start_col, ch)
 
         self._error(f"unexpected character '{ch}'", start_line, start_col)
-        return Token(TokenType.EOF, None, start_line, start_col, "")
 
-    def _read_identifier(self, start_line: int, start_col: int) -> Token:
+    def _read_identifier(self, 
+                         start_line: int, 
+                         start_col: int) -> Token:
         start = self.pos
         while True:
             ch = self._peek()
@@ -143,7 +153,9 @@ class Lexer:
             return Token(TokenType.END, "END", start_line, start_col, text)
         return Token(TokenType.ID, text, start_line, start_col, text)
 
-    def _read_number(self, start_line: int, start_col: int) -> Token:
+    def _read_number(self, 
+                     start_line: int, 
+                     start_col: int) -> Token:
         start = self.pos
         while self._peek().isdigit():
             self._advance()

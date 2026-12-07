@@ -94,3 +94,55 @@ def test_edge():
     with pytest.raises(RuntimeError_):
         interp._eval_expr(UnaryOp("!", Number(1)), scope)
     assert format_result({}) == "{}"
+
+def test_parser_unexpected_tokens_after_dot():
+    tokens = Lexer("BEGIN END. x").tokenize()
+    with pytest.raises(ParserError, match="unexpected tokens"):
+        Parser(tokens).parse()
+
+
+def test_parser_expected_semi_before_end():
+    tokens = Lexer("BEGIN a := 1 b := 2 END.").tokenize()
+    with pytest.raises(ParserError, match="expected ';'"):
+        Parser(tokens).parse()
+
+
+def test_parser_expected_end():
+    tokens = Lexer("BEGIN a := 1").tokenize()
+    with pytest.raises(ParserError, match="expected END"):
+        Parser(tokens).parse()
+
+
+def test_parser_expect_wrong_token():
+    tokens = Lexer("BEGIN END.").tokenize()
+    p = Parser(tokens)
+    with pytest.raises(ParserError):
+        p._expect(TokenType.ID)
+
+
+def test_parser_peek_past_end():
+    tokens = Lexer("BEGIN END.").tokenize()
+    p = Parser(tokens)
+    p.pos = len(tokens)
+    tok = p._peek(0)
+    assert tok.type == TokenType.EOF
+
+
+def test_parser_advance_on_eof():
+    tokens = Lexer("BEGIN END.").tokenize()
+    p = Parser(tokens)
+    p.pos = len(tokens) - 1
+    t1 = p._advance()
+    t2 = p._advance()  
+    assert t1.type == TokenType.EOF
+    assert t2.type == TokenType.EOF
+
+
+def test_main_no_argv_uses_sys_argv(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["main.py", "-h"])
+    _ = main(None)
+
+def test_main_wrong_args(capsys):
+    with pytest.raises(SystemExit) as ei:
+        main(["prog"])
+    assert ei.value.code == 2

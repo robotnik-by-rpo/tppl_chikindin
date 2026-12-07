@@ -1,0 +1,10 @@
+[run]
+source = pascal
+omit =
+    pascal/tests/*
+    */test_*.py
+
+[report]
+omit =
+    pascal/tests/*
+    */test_*.py

@@ -16,7 +16,11 @@ from ast_nodes.ast_nodes import (
 
 
 class ParserError(Exception):
-    def __init__(self, filename: str, line: int, column: int, message: str):
+    def __init__(self, 
+                 filename: str, 
+                 line: int, 
+                 column: int, 
+                 message: str):
         self.filename = filename
         self.line = line
         self.column = column
@@ -25,7 +29,9 @@ class ParserError(Exception):
 
 
 class Parser:
-    def __init__(self, tokens: List[Token], filename: str = "<stdin>"):
+    def __init__(self, 
+                 tokens: List[Token], 
+                 filename: str = "<stdin>"):
         self.tokens = tokens
         self.filename = filename
         self.pos = 0
@@ -49,11 +55,15 @@ class Parser:
             self.pos += 1
         return tok
 
-    def _error(self, message: str, token: Optional[Token] = None) -> None:
+    def _error(self, 
+               message: str, 
+               token: Optional[Token] = None) -> None:
         t = token if token is not None else self._current()
         raise ParserError(self.filename, t.line, t.column, message)
 
-    def _expect(self, ttype: TokenType, message: Optional[str] = None) -> Token:
+    def _expect(self, 
+                ttype: TokenType, 
+                message: Optional[str] = None) -> Token:
         tok = self._current()
         if tok.type != ttype:
             msg = message or f"expected {ttype.name}, got {tok.type.name}"
@@ -150,4 +160,3 @@ class Parser:
             self._advance()
             return Variable(name=str(tok.value), line=tok.line, column=tok.column)
         self._error("expected expression", tok)
-        return Number(value=0)
