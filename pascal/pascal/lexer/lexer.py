@@ -18,6 +18,8 @@ class TokenType(Enum):
     RPAREN = auto()
     DOT = auto()
     EOF = auto()
+    MOD = auto()
+    PRINT = auto() 
 
 
 @dataclass
@@ -128,6 +130,7 @@ class Lexer:
             "(": TokenType.LPAREN,
             ")": TokenType.RPAREN,
             ".": TokenType.DOT,
+            "%": TokenType.MOD,
         }
         if ch in single:
             self._advance()
@@ -151,6 +154,8 @@ class Lexer:
             return Token(TokenType.BEGIN, "BEGIN", start_line, start_col, text)
         if upper == "END":
             return Token(TokenType.END, "END", start_line, start_col, text)
+        if upper == "PRINT":
+            return Token(TokenType.PRINT, "PRINT", start_line, start_col, text)
         return Token(TokenType.ID, text, start_line, start_col, text)
 
     def _read_number(self, 

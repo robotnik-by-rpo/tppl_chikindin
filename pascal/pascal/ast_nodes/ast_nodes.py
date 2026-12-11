@@ -3,6 +3,11 @@ from typing import List, Union
 
 
 @dataclass
+class Print:
+    name: str
+    
+
+@dataclass
 class Program:
     body: "ComplexStatement"
     line: int = 0
@@ -35,6 +40,9 @@ class Assignment:
 Statement = Union[ComplexStatement, Assignment, EmptyStatement]
 
 
+# @dataclass
+# class 
+ 
 @dataclass
 class BinOp:
     left: "Expr"

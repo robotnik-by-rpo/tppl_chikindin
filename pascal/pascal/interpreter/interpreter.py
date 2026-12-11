@@ -12,6 +12,7 @@ from ast_nodes.ast_nodes import (
     Variable,
     Statement,
     Expr,
+    Print
 )
 
 
@@ -116,6 +117,10 @@ class Interpreter:
             left = self._eval_expr(expr.left, scope)
             right = self._eval_expr(expr.right, scope)
             return self._apply_binop(expr.op, left, right, expr.line, expr.column)
+
+        if isinstance(expr, Print):
+            print(scope.get(expr.name))
+
         raise RuntimeError_(self.filename, 0, 0, f"unknown expression type {type(expr)}")
 
     def _apply_binop(self, 
@@ -135,6 +140,10 @@ class Interpreter:
             if right == 0:
                 raise RuntimeError_(self.filename, line, column, "division by zero")
             return left / right
+        if op == "%":
+            if right == 0:
+                raise RuntimeError_(self.filename, line, column, "division by zero")
+            return left % right
         raise RuntimeError_(self.filename, line, column, f"unknown operator {op}")
 
 

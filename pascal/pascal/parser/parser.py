@@ -102,6 +102,7 @@ class Parser:
             return self.complex_statement()
         if tok.type == TokenType.ID:
             return self.assignment()
+        
         return EmptyStatement(line=tok.line, column=tok.column)
 
     def assignment(self) -> Assignment:
@@ -130,7 +131,7 @@ class Parser:
 
     def term(self) -> Expr:
         node = self.factor()
-        while self._current().type in (TokenType.MUL, TokenType.DIV):
+        while self._current().type in (TokenType.MUL, TokenType.DIV, TokenType.MOD):
             op_tok = self._advance()
             right = self.factor()
             node = BinOp(
