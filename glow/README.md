@@ -11,5 +11,13 @@
 |test-cor|Получить процент покрытия тестами кода|
 |socat|Запускает socat|
 |client PORT="порт socat"|Запуск client.py|
+|sim|Запуск скрипта simulator.py|
 
-Для проверки работоспособности достаточно запустить 4 таргета: run-device ="ваш файл с выражениями" PORT="порт socat", test-cor, client PORT="порт socat", run-sim FILE="ваш файл с glow кодом"
+Для проверки работоспособности достаточно запустить 4 таргета: 
+* run-device ="ваш файл с выражениями" PORT="порт socat", 
+* test-cor, 
+* client PORT="порт socat", 
+* run-sim FILE="ваш файл с glow кодом"
+
+## Примечание
+Таргеты socat, sim и run-(--mode) каждый запускать в отдельном терминале

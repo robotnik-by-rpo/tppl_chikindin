@@ -32,6 +32,9 @@ run-device:
 run-sim:
 	$(PYTHON) glow/main.py "$(FILE)"  --mode sim
 
+sim:
+	$(PYTHON) simulator.py "$(PORT)"
+
 socat:
 	socat -d -d PTY,raw,echo=0 PTY,raw,echo=0
 
