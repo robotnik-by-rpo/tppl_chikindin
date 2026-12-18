@@ -21,3 +21,8 @@
 
 ## Примечание
 Таргеты socat, sim и run-(--mode) каждый запускать в отдельном терминале
+
+## Демонстрация кода с пары на устрйостве
+```bash
+ make run-device FILE=glow/examples/para.glow PORT=<порт>
+```
