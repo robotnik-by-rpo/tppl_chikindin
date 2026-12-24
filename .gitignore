@@ -3,3 +3,4 @@ golang/
 .venv/
 .coverage
 .pytest_cache/
+*csv
