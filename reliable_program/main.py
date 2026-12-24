@@ -1,11 +1,8 @@
 import argparse
-import sys
 import threading
 import time
-from pathlib import Path
 from typing import Dict, Any, Sequence
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collectors.request import Request
 from writer.writer import W
 
