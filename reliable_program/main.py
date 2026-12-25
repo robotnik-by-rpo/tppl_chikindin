@@ -81,8 +81,8 @@ def main() -> None:
 
     a = res[0] or {"received": 0, "valid": 0, "saved": 0}
     b = res[1] or {"received": 0, "valid": 0, "saved": 0}
-    print(f"server1: received={a['received']}, valid={a['valid']}, saved={a['saved']}")
-    print(f"server2: received={b['received']}, valid={b['valid']}, saved={b['saved']}")
+    print(f"server1: received={a['received']}, valid={a['valid']}, saved={a['saved']}, percent={a["saved"]/a["received"]*100:.2f}")
+    print(f"server2: received={b['received']}, valid={b['valid']}, saved={b['saved']}, percent={b["saved"]/b["received"]*100:.2f}")
 
 
 if __name__ == "__main__":
